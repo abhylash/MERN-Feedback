@@ -1,23 +1,23 @@
 import axios from "axios";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom"; // Import useNavigate
+import { useNavigate } from "react-router-dom"; 
 
 export default function Register() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState(""); // State for error messages
+  const [error, setError] = useState("");
 
-  const navigate = useNavigate(); // Initialize useNavigate
+  const navigate = useNavigate(); 
 
   const register = async () => {
     try {
       await axios.post("http://localhost:5000/api/auth/register", {
         username, email, password
       });
-      navigate("/"); // Navigate to the home page
+      navigate("/"); 
     } catch (err) {
-      setError("Registration failed. Please try again."); // Set error message
+      setError("Registration failed. Please try again."); 
     }
   };
 
@@ -25,7 +25,7 @@ export default function Register() {
     <div className="container">
       <h2>Student Registration</h2>
 
-      {error && <p style={{ color: "red" }}>{error}</p>} {/* Display error message */}
+      {error && <p style={{ color: "red" }}>{error}</p>} 
 
       <table>
         <tbody>
